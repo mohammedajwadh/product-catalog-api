@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Catalog</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  .product { border: 1px solid #ccc; padding: 10px; margin: 10px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<h1>Product Catalog</h1>
+
+<button onclick="loadProducts()">Load All Products</button>
+
+<div id="productContainer"></div>
+
+<script>
+function loadProducts() {
+  fetch("/products")
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById("productContainer");
+      container.innerHTML = "";
+
+      data.forEach(p => {
+        container.innerHTML += `
+          <div class="product">
+            <h3>${p.name}</h3>
+            <p><strong>Category:</strong> ${p.category}</p>
+            <p><strong>Price:</strong> ₹${p.price}</p>
+            <p><strong>In Stock:</strong> ${p.inStock ? "Yes" : "No"}</p>
+          </div>
+        `;
+      });
+    });
+}
+</script>
+
+</body>
+</html>
